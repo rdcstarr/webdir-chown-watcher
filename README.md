@@ -113,13 +113,32 @@ apt update && apt install -y /pkg/webdir-chown-watcher_1.0.0_all.deb
 
 ### Release flow
 
-1. Bump `VERSION` and update `CHANGELOG.md`
-2. Commit and tag: `git tag v1.2.3 && git push --tags`
-3. GitHub Actions builds `.deb` and `.rpm`, regenerates repo metadata,
-   signs with GPG, and publishes to the `gh-pages` branch
-4. GitHub Pages serves the repo at
-   `https://rdcstarr.github.io/webdir-chown-watcher`
-5. Servers auto-pull the new version within 24 hours
+```bash
+./update.sh
+```
+
+That's it. The script:
+
+1. stages and commits every pending change (random-hex message)
+2. auto-bumps the version using the 0..9 rollover rule
+   (`1.0.0 → 1.0.1 → … → 1.0.9 → 1.1.0 → … → 1.9.9 → 2.0.0`)
+3. pushes `main` and the annotated tag atomically
+4. waits for CI to finish
+
+CI builds `.deb` + `.rpm`, regenerates the signed apt/yum metadata, and
+pushes to the `gh-pages` branch — served at
+`https://rdcstarr.github.io/webdir-chown-watcher`. Servers auto-pull the
+new version within 24 hours (or force with
+`systemctl start webdir-chown-watcher-update.service`).
+
+Escape hatches if you ever need them:
+
+```bash
+./update.sh --minor         # force a minor bump instead of auto
+./update.sh --major
+./update.sh --version=2.0.0 # explicit version
+./update.sh --no-watch      # don't block on CI
+```
 
 ### One-time GPG setup
 
