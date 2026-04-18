@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+#
+# webdir-chown-watcher
+# Monitors /home/*/web/*/public_html and restores file ownership to the
+# domain user whenever files are created/modified with the wrong owner.
+#
+
+set -uo pipefail
+
+VERSION="__VERSION__"
+CONFIG_FILE="/etc/webdir-chown-watcher/config"
+DEFAULT_WATCH_BASE="/home"
+DEFAULT_EVENTS="create,modify,moved_to,attrib"
+
+case "${1:-}" in
+    --version|-v)
+        echo "webdir-chown-watcher ${VERSION}"
+        exit 0
+        ;;
+    --help|-h)
+        cat <<EOF
+webdir-chown-watcher ${VERSION}
+
+Usage: webdir-chown-watcher [OPTIONS]
+
+Options:
+  -v, --version    Print version and exit
+  -h, --help       Print this help and exit
+
+Configuration:
+  ${CONFIG_FILE}
+    WATCH_BASE=/home
+    EVENTS=create,modify,moved_to,attrib
+
+The daemon watches <WATCH_BASE>/*/web/*/public_html and restores ownership
+to the respective user when files appear with a different owner.
+EOF
+        exit 0
+        ;;
+esac
+
+WATCH_BASE="${DEFAULT_WATCH_BASE}"
+EVENTS="${DEFAULT_EVENTS}"
+if [[ -r "${CONFIG_FILE}" ]]; then
+    # shellcheck source=/dev/null
+    . "${CONFIG_FILE}"
+fi
+
+log() {
+    if command -v logger >/dev/null 2>&1; then
+        logger -t webdir-chown-watcher -- "$*"
+    fi
+    echo "$(date '+%Y-%m-%d %H:%M:%S') $*"
+}
+
+build_watch_dirs() {
+    local dirs=()
+    for d in "${WATCH_BASE}"/*/web/*/public_html; do
+        [[ -d "$d" ]] && dirs+=("$d")
+    done
+    printf '%s\n' "${dirs[@]}"
+}
+
+mapfile -t WATCH_DIRS < <(build_watch_dirs)
+
+if [[ ${#WATCH_DIRS[@]} -eq 0 ]]; then
+    log "WARN: no public_html directories found under ${WATCH_BASE}"
+    exit 1
+fi
+
+log "watching ${#WATCH_DIRS[@]} public_html directories under ${WATCH_BASE}"
+
+inotifywait -m -r -e "${EVENTS}" --format '%w%f' "${WATCH_DIRS[@]}" 2>/dev/null | \
+while read -r FILEPATH; do
+    [[ ! -e "$FILEPATH" ]] && continue
+
+    USER=$(echo "$FILEPATH" | cut -d'/' -f3)
+    id "$USER" &>/dev/null || continue
+
+    CURRENT_OWNER=$(stat -c '%U' "$FILEPATH" 2>/dev/null) || continue
+    [[ "$CURRENT_OWNER" == "$USER" ]] && continue
+
+    if chown "$USER:$USER" "$FILEPATH" 2>/dev/null; then
+        log "chown $USER:$USER $FILEPATH"
+    fi
+done

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#
+# Debian post-remove scriptlet.
+# Called as: postrm remove | purge | upgrade | failed-upgrade
+#
+
+set -e
+
+CONFIG_DIR="/etc/webdir-chown-watcher"
+
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+
+if [ "$1" = "purge" ]; then
+    rm -rf "${CONFIG_DIR}"
+fi
+
+exit 0

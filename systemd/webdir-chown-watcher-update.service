@@ -1,0 +1,12 @@
+[Unit]
+Description=Auto-update webdir-chown-watcher package
+Documentation=https://github.com/rdcstarr/webdir-chown-watcher
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/usr/local/bin/webdir-chown-watcher
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/webdir-chown-watcher-update
+StandardOutput=journal
+StandardError=journal

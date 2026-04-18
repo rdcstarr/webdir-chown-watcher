@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#
+# Debian pre-remove scriptlet.
+# Called as: prerm remove | upgrade | deconfigure | failed-upgrade
+#
+
+set -e
+
+SERVICE="webdir-chown-watcher.service"
+UPDATE_TIMER="webdir-chown-watcher-update.timer"
+
+# Stop services only on actual removal, not on upgrade.
+if [ "$1" = "remove" ] || [ "$1" = "deconfigure" ]; then
+    if [ -d /run/systemd/system ]; then
+        systemctl stop "${UPDATE_TIMER}" >/dev/null 2>&1 || true
+        systemctl stop "${SERVICE}" >/dev/null 2>&1 || true
+        systemctl disable "${UPDATE_TIMER}" >/dev/null 2>&1 || true
+        systemctl disable "${SERVICE}" >/dev/null 2>&1 || true
+    fi
+fi
+
+exit 0

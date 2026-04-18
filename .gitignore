@@ -1,0 +1,13 @@
+.DS_Store
+*.swp
+*.swo
+*~
+
+build/
+dist/
+pages/
+
+# Never commit private GPG material.
+*.gpg-secret
+*.private.key
+gpg/private.key

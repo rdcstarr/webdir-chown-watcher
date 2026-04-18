@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+#
+# webdir-chown-watcher-update
+# Triggered by webdir-chown-watcher-update.timer. Runs the system package
+# manager to upgrade only the webdir-chown-watcher package.
+#
+
+set -euo pipefail
+
+PKG="webdir-chown-watcher"
+
+log() {
+    if command -v logger >/dev/null 2>&1; then
+        logger -t webdir-chown-watcher-update -- "$*"
+    fi
+    echo "$*"
+}
+
+if command -v apt-get >/dev/null 2>&1; then
+    log "checking for updates via apt-get"
+    DEBIAN_FRONTEND=noninteractive apt-get update -q
+    DEBIAN_FRONTEND=noninteractive apt-get install \
+        --only-upgrade \
+        -y \
+        -o Dpkg::Options::="--force-confdef" \
+        -o Dpkg::Options::="--force-confold" \
+        "${PKG}"
+elif command -v dnf >/dev/null 2>&1; then
+    log "checking for updates via dnf"
+    dnf upgrade -y "${PKG}" || true
+elif command -v yum >/dev/null 2>&1; then
+    log "checking for updates via yum"
+    yum update -y "${PKG}" || true
+else
+    log "ERROR: no supported package manager found (apt-get/dnf/yum)"
+    exit 1
+fi
+
+log "update check complete"

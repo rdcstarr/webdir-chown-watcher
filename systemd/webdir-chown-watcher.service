@@ -1,0 +1,24 @@
+[Unit]
+Description=Auto-restore file ownership in web directories
+Documentation=https://github.com/rdcstarr/webdir-chown-watcher
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/webdir-chown-watcher
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+ProtectSystem=strict
+ProtectHome=false
+ReadWritePaths=/home
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
