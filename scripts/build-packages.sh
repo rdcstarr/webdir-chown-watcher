@@ -37,6 +37,7 @@ install -Dm755 src/webdir-chown-watcher-update "${STAGE}/usr/local/bin/webdir-ch
 install -Dm644 systemd/webdir-chown-watcher.service        "${STAGE}/lib/systemd/system/webdir-chown-watcher.service"
 install -Dm644 systemd/webdir-chown-watcher-update.service "${STAGE}/lib/systemd/system/webdir-chown-watcher-update.service"
 install -Dm644 systemd/webdir-chown-watcher-update.timer   "${STAGE}/lib/systemd/system/webdir-chown-watcher-update.timer"
+install -Dm644 packaging/config.default                    "${STAGE}/etc/webdir-chown-watcher/config"
 
 # Replace __VERSION__ placeholder in the daemon script.
 sed -i.bak "s/__VERSION__/${VERSION}/" "${STAGE}/usr/local/bin/webdir-chown-watcher"

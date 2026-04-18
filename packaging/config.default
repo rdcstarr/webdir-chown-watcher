@@ -1,0 +1,9 @@
+# webdir-chown-watcher configuration
+# Change values here and restart the service:
+#   systemctl restart webdir-chown-watcher
+
+# Root directory scanned for */web/*/public_html paths.
+WATCH_BASE="/home"
+
+# inotify events that trigger an ownership check.
+EVENTS="create,modify,moved_to,attrib"
