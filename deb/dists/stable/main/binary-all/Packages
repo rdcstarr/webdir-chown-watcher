@@ -1,0 +1,19 @@
+Package: webdir-chown-watcher
+Architecture: all
+Version: 1.0.0-1
+Priority: optional
+Section: default
+Maintainer: rdcstarr <noreply@github.com>
+Installed-Size: 4
+Depends: bash, inotify-tools
+Filename: pool/main/w/webdir-chown-watcher/webdir-chown-watcher_1.0.0-1_all.deb
+Size: 3860
+MD5sum: f9d6c06953cd1087d4a747d0c588855f
+SHA1: bedccf3e52a79ec58040812ba2820ae55ca81cf8
+SHA256: a2e218116b467d7e69c812ace14a7c3e6308d74ccc111fcb97b9331f681e41e6
+SHA512: be9b8303241b6dfda0bcad320ab2a4d65a29f1ef3660ebc0b102a3f08410771fba884229daff411896bde1b7a0c2088e4c3a334b90a42e3e9dbcb2c9fd4aa51f
+Homepage: https://github.com/rdcstarr/webdir-chown-watcher
+Description: Auto-restore file ownership in /home/*/web/*/public_html directories.
+License: MIT
+Vendor: rdcstarr
+

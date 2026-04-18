@@ -1,0 +1,24 @@
+Architectures: all
+Codename: stable
+Components: main
+Date: Sat, 18 Apr 2026 09:13:29 +0000
+Description: webdir-chown-watcher apt repository
+Label: webdir-chown-watcher
+Origin: webdir-chown-watcher
+Suite: stable
+MD5Sum:
+ 4c941b658d46590c0b45c45e9364b55a              211 Release
+ f50291a1f667fae27a0583a6d19c8f49              752 main/binary-all/Packages
+ c8ba8322dd7307098a059fbaf8f4fdac              518 main/binary-all/Packages.gz
+SHA1:
+ cfd818d7ce706194ee30b41bb2302caacf04583f              211 Release
+ a0a49e48289bc2007b3aa6879abdcfcae3fbcdbb              752 main/binary-all/Packages
+ 3e5c90da7bed3ee39284579ea89ddaf0774ff359              518 main/binary-all/Packages.gz
+SHA256:
+ 8a8199aad2a1c80760c24726bec9ce9cf585f37c4e0fcc72fa00eaf3bdcd53c9              211 Release
+ 774c425e25e4e6a763ed33a729e845ba40190c1cb3078221235a50942deb3b38              752 main/binary-all/Packages
+ e82405e1cb4f36d973db43894828d2f012afbb18578f81e39e04f8243e233a37              518 main/binary-all/Packages.gz
+SHA512:
+ 4baa6e6e41e7f17a3b645a847fa7b018f345feba8d4b6a9624883ff376742661d884743b46061c653e3b725c4fa63d28d556bb4b29047b6a2c0b032d8dcbe20c              211 Release
+ 7b385ba64e1a4f0bc1e300c844895c723ab4b4f9032e58832a14e15e9c832849b199a83b32417ca6c1bfad9370c4639fba12a29e3360d09ce74544dd9429a3e0              752 main/binary-all/Packages
+ 04eaca684c0253d211a7aba8df9708822dd18fb5813643803455235dd1b8f97b0eec7f39f85fb2a3a88ba02d7764edb777271d4d2e2c0638fa638966cd6c7a76              518 main/binary-all/Packages.gz
